@@ -1,0 +1,4 @@
+using UnityEngine;
+public static class ArcadeAudio {
+static AudioSource source; static AudioClip[] clips=new AudioClip[3]; public static void Play(int kind){if(PlayerPrefs.GetInt("NB2DSound",1)==0)return;if(!source){var g=new GameObject("Arcade Audio");source=g.AddComponent<AudioSource>();}kind=Mathf.Clamp(kind,0,2);if(clips[kind]){source.PlayOneShot(clips[kind]);return;}int len=4410;var samples=new float[len];float f=kind==0?520:kind==1?850:220;for(int i=0;i<len;i++){float t=i/44100f;samples[i]=Mathf.Sin(6.283185f*(f*t+120*t*t))*(1-i/(float)len)*.18f;}var clip=AudioClip.Create("Arcade FX",len,1,44100,false);clip.SetData(samples,0);clips[kind]=clip;source.PlayOneShot(clip);}
+}

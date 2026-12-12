@@ -1,0 +1,6 @@
+using UnityEngine;
+using UnityEngine.UI;
+public class ArcadeResponsive:MonoBehaviour{
+public RectTransform canvas; public Camera cam; int w,h; Rect safe;
+void LateUpdate(){if(w==Screen.width&&h==Screen.height&&safe==Screen.safeArea)return;w=Screen.width;h=Screen.height;safe=Screen.safeArea;if(w<=0||h<=0)return;float aspect=(float)w/h;cam.orthographicSize=Mathf.Max(8f,4.65f/aspect);float half=cam.orthographicSize;float topInset=Mathf.Max(.12f,1-safe.yMax/h);cam.transform.position=new Vector3(0,5.35f-half*(1-2*topInset),cam.transform.position.z);var paddle=GameObject.Find("Paddle").transform;var bottom=cam.ViewportToWorldPoint(new Vector3(.5f,Mathf.Max(.09f,safe.yMin/h+.065f),0)).y;paddle.position=new Vector3(paddle.position.x,bottom,paddle.position.z);paddle.GetComponent<Rigidbody2D>().position=new Vector2(paddle.position.x,bottom);foreach(var n in new[]{"Left Wall","Right Wall"}){var wall=GameObject.Find(n).transform;float low=cam.ViewportToWorldPoint(Vector3.zero).y-.2f;wall.position=new Vector3(wall.position.x,(5.35f+low)/2,wall.position.z);wall.localScale=new Vector3(.08f,5.35f-low,1);}canvas.anchorMin=new Vector2(safe.xMin/w,safe.yMin/h);canvas.anchorMax=new Vector2(safe.xMax/w,safe.yMax/h);canvas.offsetMin=Vector2.zero;canvas.offsetMax=Vector2.zero;}
+}
